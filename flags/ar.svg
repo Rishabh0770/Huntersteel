@@ -1,0 +1,7 @@
+<!-- Placeholder for Arabic flag -->
+<svg width="16" height="12" viewBox="0 0 16 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="16" height="4" fill="#000"/>
+  <rect y="4" width="16" height="4" fill="#fff"/>
+  <rect y="8" width="16" height="4" fill="#D52B1E"/>
+  <polygon points="0,0 4,6 0,12" fill="#009639"/>
+</svg>

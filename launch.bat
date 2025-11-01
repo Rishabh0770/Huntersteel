@@ -1,0 +1,6 @@
+@echo off
+echo Starting HunterSteel Website...
+echo Opening in default browser...
+start "" "index.html"
+echo Website opened successfully!
+pause

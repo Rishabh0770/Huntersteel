@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HunterSteel UAE - Demo</title>
+    <meta name="description" content="Demo scaffold for HunterSteel UAE - Delivering precision-engineered steel products for industries worldwide">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="overflow-x-hidden bg-white text-gray-800">
+
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-white shadow-lg transition-all duration-300">
+        <!-- Top Bar -->
+        <div class="bg-gray-900 text-white py-2 px-6">
+            <div class="max-w-7xl mx-auto flex justify-between items-center text-sm">
+                <div class="flex items-center space-x-4">
+                    <span><i class="fas fa-phone mr-2"></i>+971 50-123-4567</span>
+                    <span><i class="fas fa-envelope mr-2"></i>info@huntersteeluae.com</span>
+                </div>
+                <div class="relative">
+                    <button id="langToggle" class="flex items-center space-x-2 hover:text-cyan-400 transition-colors">
+                        <img src="flags/en.svg" alt="English" class="w-4 h-3">
+                        <span>EN</span>
+                        <i class="fas fa-chevron-down text-xs"></i>
+                    </button>
+                    <div id="langDropdown" class="absolute right-0 top-8 bg-white text-gray-800 rounded-md shadow-lg min-w-[120px] hidden">
+                        <a href="#" class="flex items-center px-4 py-2 hover:bg-gray-100">
+                            <img src="flags/en.svg" alt="English" class="w-4 h-3 mr-2">English
+                        </a>
+                        <a href="#" class="flex items-center px-4 py-2 hover:bg-gray-100">
+                            <img src="flags/ar.svg" alt="Arabic" class="w-4 h-3 mr-2">العربية
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Navbar -->
+        <div class="bg-white px-6 py-4">
+            <div class="max-w-7xl mx-auto flex justify-between items-center">
+                <div class="text-2xl font-bold text-gray-900">
+                    HunterSteel<span class="text-cyan-600">UAE</span>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden lg:flex items-center space-x-8">
+                    <a href="#home" class="text-gray-700 hover:text-cyan-600 transition-colors">Home</a>
+                    
+                    <div class="relative group">
+                        <button class="text-gray-700 hover:text-cyan-600 transition-colors flex items-center">
+                            Services <i class="fas fa-chevron-down ml-1 text-xs"></i>
+                        </button>
+                        <div class="absolute left-0 top-full mt-2 bg-white shadow-lg rounded-md min-w-[200px] opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300">
+                            <a href="#services" class="block px-4 py-2 hover:bg-gray-100">Pressure Habitat</a>
+                            <a href="#services" class="block px-4 py-2 hover:bg-gray-100">3D Laser Scanning</a>
+                            <a href="#services" class="block px-4 py-2 hover:bg-gray-100">Flange Management</a>
+                        </div>
+                    </div>
+
+                    <div class="relative group">
+                        <button class="text-gray-700 hover:text-cyan-600 transition-colors flex items-center">
+                            Products <i class="fas fa-chevron-down ml-1 text-xs"></i>
+                        </button>
+                        <div class="absolute left-0 top-full mt-2 bg-white shadow-lg rounded-md min-w-[200px] opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300">
+                            <a href="#" class="block px-4 py-2 hover:bg-gray-100">Offshore Container</a>
+                            <a href="#" class="block px-4 py-2 hover:bg-gray-100">Reefer Containers</a>
+                            <a href="#" class="block px-4 py-2 hover:bg-gray-100">DNV Half Height</a>
+                            <a href="#" class="block px-4 py-2 hover:bg-gray-100">Container Conversion</a>
+                        </div>
+                    </div>
+
+                    <a href="#about" class="text-gray-700 hover:text-cyan-600 transition-colors">About</a>
+                    <a href="#contact" class="text-gray-700 hover:text-cyan-600 transition-colors">Contact</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" class="lg:hidden text-gray-700">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="lg:hidden bg-white border-t hidden">
+            <div class="px-6 py-4 space-y-3">
+                <a href="#home" class="block text-gray-700 hover:text-cyan-600">Home</a>
+                <a href="#services" class="block text-gray-700 hover:text-cyan-600">Services</a>
+                <a href="#about" class="block text-gray-700 hover:text-cyan-600">About</a>
+                <a href="#contact" class="block text-gray-700 hover:text-cyan-600">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="relative w-full h-[85vh] overflow-hidden cursor-default mt-[100px]">
+        <div class="hero-slider absolute inset-0">
+            <div class="slide active" style="background-image: url('images/steel1.jpg')"></div>
+            <div class="slide" style="background-image: url('images/steel2.jpg')"></div>
+            <div class="slide" style="background-image: url('images/steel3.jpg')"></div>
+            <div class="slide" style="background-image: url('images/steel4.jpg')"></div>
+            <div class="slide" style="background-image: url('images/steel5.jpg')"></div>
+        </div>
+
+        <!-- Dark Overlay -->
+        <div class="absolute inset-0 bg-black/50 z-10"></div>
+
+        <!-- Particles -->
+        <div id="particles" class="absolute inset-0 z-20 pointer-events-none"></div>
+
+        <!-- Hero Content -->
+        <div class="relative z-30 flex flex-col items-start justify-center h-full max-w-6xl mx-auto px-6 sm:px-12">
+            <h1 class="text-4xl sm:text-6xl font-extrabold mb-4 text-white" data-aos="fade-right">
+                HunterSteel: Strength in Every Beam
+            </h1>
+
+            <p class="text-lg sm:text-2xl mb-8 max-w-xl text-gray-200" data-aos="fade-left" data-aos-delay="200">
+                Delivering precision-engineered steel products for industries worldwide.
+                Quality, reliability, and innovation at every step.
+            </p>
+
+            <div class="flex flex-col sm:flex-row sm:space-x-4 space-y-3 sm:space-y-0" data-aos="zoom-in-up" data-aos-delay="400">
+                <a href="#contact" class="px-6 py-3 bg-cyan-600 hover:bg-cyan-700 text-white font-semibold rounded-md shadow-md transition-all duration-300 text-center smooth-scroll" data-aos="fade-up" data-aos-delay="500">
+                    Book a Meeting
+                </a>
+                <a href="#services" class="px-6 py-3 border border-gray-400 text-white font-semibold rounded-md hover:bg-gray-100 hover:text-gray-900 transition-all duration-300 text-center smooth-scroll" data-aos="fade-up" data-aos-delay="700">
+                    Our Services
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="py-24 bg-gray-50 relative" style="background-image: url('images/background2.jpg'); background-position: bottom; background-size: cover; background-repeat: no-repeat;">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col lg:flex-row items-center gap-12 relative z-10">
+            
+            <!-- Left Side - Image -->
+            <div class="lg:w-1/2 w-full" data-aos="fade-right" data-aos-duration="1200">
+                <div class="rounded-xl shadow-lg overflow-hidden transform transition-transform duration-700 hover:scale-105">
+                    <img src="images/aboutuss.jpg" alt="About HunterSteel" class="w-full h-auto block">
+                </div>
+            </div>
+
+            <!-- Right Side - Content -->
+            <div class="lg:w-1/2 w-full text-center lg:text-left">
+                <h2 class="text-4xl sm:text-5xl font-extrabold text-gray-900 mb-6" data-aos="fade-down" data-aos-duration="1000">
+                    About HunterSteel
+                </h2>
+
+                <p class="text-gray-700 text-lg sm:text-xl mb-4" data-aos="fade-left" data-aos-delay="200">
+                    HunterSteel UAE is a leading provider of industrial steel solutions,
+                    delivering high-quality products and services across the UAE. Our
+                    expertise ensures precision, reliability, and exceptional customer support.
+                </p>
+
+                <p class="text-gray-700 text-lg sm:text-xl mb-6" data-aos="fade-left" data-aos-delay="400">
+                    One of the most significant manufacturers of flanges & fitting materials 
+                    according to ASTM, DIN, EN, and ISO standards used in critical applications, 
+                    such as Oil & Gas, Chemical, Petroleum plants, Power plants, Shipyards, 
+                    and Offshore platforms.
+                </p>
+
+                <a href="#about" class="inline-block px-6 py-3 bg-blue-800 text-gray-100 font-semibold rounded-lg hover:bg-blue-600 transition-colors duration-300 shadow-md" data-aos="zoom-in-up" data-aos-delay="600">
+                    Know More
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section id="why-choose-us" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-4xl sm:text-5xl font-extrabold text-center mb-6 text-gray-900" data-aos="fade-down">
+                Why Choose Us
+            </h2>
+            <p class="text-lg sm:text-xl text-center text-gray-700 max-w-3xl mx-auto mb-16" data-aos="fade-up" data-aos-delay="200">
+                We deliver excellence through innovation, quality, and customer-focused solutions.
+            </p>
+
+            <div class="grid sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="text-center" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-16 h-16 bg-cyan-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-award text-cyan-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Quality Assured</h3>
+                    <p class="text-gray-600">ISO certified processes ensuring top-quality steel products.</p>
+                </div>
+
+                <div class="text-center" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-shipping-fast text-blue-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Fast Delivery</h3>
+                    <p class="text-gray-600">Quick turnaround times without compromising quality.</p>
+                </div>
+
+                <div class="text-center" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-users text-green-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Expert Team</h3>
+                    <p class="text-gray-600">Experienced professionals with industry expertise.</p>
+                </div>
+
+                <div class="text-center" data-aos="fade-up" data-aos-delay="400">
+                    <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-headset text-purple-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">24/7 Support</h3>
+                    <p class="text-gray-600">Round-the-clock customer support and service.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section id="stats" class="py-24 bg-gray-900 text-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+                <div data-aos="fade-up" data-aos-delay="100">
+                    <div class="text-4xl font-bold text-cyan-400 mb-2 counter" data-target="500">0</div>
+                    <div class="text-lg text-gray-300">Projects Completed</div>
+                </div>
+
+                <div data-aos="fade-up" data-aos-delay="200">
+                    <div class="text-4xl font-bold text-blue-400 mb-2 counter" data-target="150">0</div>
+                    <div class="text-lg text-gray-300">Happy Clients</div>
+                </div>
+
+                <div data-aos="fade-up" data-aos-delay="300">
+                    <div class="text-4xl font-bold text-green-400 mb-2 counter" data-target="25">0</div>
+                    <div class="text-lg text-gray-300">Years Experience</div>
+                </div>
+
+                <div data-aos="fade-up" data-aos-delay="400">
+                    <div class="text-4xl font-bold text-yellow-400 mb-2 counter" data-target="99">0</div>
+                    <div class="text-lg text-gray-300">Success Rate %</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="relative w-full py-24 bg-cover bg-center bg-no-repeat" style="background-image: url('images/background2.jpg')">
+        <div class="relative max-w-7xl mx-auto px-6">
+            <h2 class="text-4xl sm:text-5xl font-extrabold text-center mb-6 text-gray-900" data-aos="fade-down" data-aos-duration="1000">
+                Our Services
+            </h2>
+
+            <p class="text-lg sm:text-xl text-center text-gray-700 max-w-3xl mx-auto mb-10" data-aos="fade-up" data-aos-delay="200">
+                HunterSteel delivers precision, reliability, and innovation in every steel product. Explore our key services below.
+            </p>
+
+            <div class="grid sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="service-card relative overflow-hidden rounded-2xl shadow-lg cursor-pointer group bg-white/20 backdrop-blur-md max-h-[320px] p-6 flex flex-col items-center justify-center text-center" data-aos="fade-up" data-aos-delay="100" data-aos-duration="900">
+                    <div class="gradient-overlay absolute top-0 right-0 w-14 h-14 rounded-bl-3xl bg-gradient-to-br from-yellow-200 to-orange-300 transition-all duration-500 ease-in-out"></div>
+                    <div class="relative z-10 flex flex-col items-center justify-center space-y-4">
+                        <div class="flex items-center justify-center w-14 h-14 rounded-full bg-gray-100/70 transition-all duration-500">
+                            <i class="fas fa-cogs text-yellow-500 text-2xl"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-900">Pressure Habitat</h3>
+                        <p class="text-gray-700 text-sm">Design, inspection, and maintenance solutions for pressure vessels.</p>
+                    </div>
+                </div>
+
+                <div class="service-card relative overflow-hidden rounded-2xl shadow-lg cursor-pointer group bg-white/20 backdrop-blur-md max-h-[320px] p-6 flex flex-col items-center justify-center text-center" data-aos="fade-up" data-aos-delay="300" data-aos-duration="900">
+                    <div class="gradient-overlay absolute top-0 right-0 w-14 h-14 rounded-bl-3xl bg-gradient-to-br from-sky-200 to-blue-300 transition-all duration-500 ease-in-out"></div>
+                    <div class="relative z-10 flex flex-col items-center justify-center space-y-4">
+                        <div class="flex items-center justify-center w-14 h-14 rounded-full bg-gray-100/70 transition-all duration-500">
+                            <i class="fas fa-cube text-sky-500 text-2xl"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-900">3D Laser Scanning</h3>
+                        <p class="text-gray-700 text-sm">Advanced 3D scanning technology for precise measurement and mapping.</p>
+                    </div>
+                </div>
+
+                <div class="service-card relative overflow-hidden rounded-2xl shadow-lg cursor-pointer group bg-white/20 backdrop-blur-md max-h-[320px] p-6 flex flex-col items-center justify-center text-center" data-aos="fade-up" data-aos-delay="500" data-aos-duration="900">
+                    <div class="gradient-overlay absolute top-0 right-0 w-14 h-14 rounded-bl-3xl bg-gradient-to-br from-green-200 to-teal-300 transition-all duration-500 ease-in-out"></div>
+                    <div class="relative z-10 flex flex-col items-center justify-center space-y-4">
+                        <div class="flex items-center justify-center w-14 h-14 rounded-full bg-gray-100/70 transition-all duration-500">
+                            <i class="fas fa-flask text-green-500 text-2xl"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-900">Flange Management</h3>
+                        <p class="text-gray-700 text-sm">Comprehensive flange supply, inspection, and tracking for all applications.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Demo Section -->
+    <section id="booking" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <h2 class="text-4xl sm:text-5xl font-extrabold text-gray-900 mb-6" data-aos="fade-down">
+                Ready to Get Started?
+            </h2>
+            <p class="text-lg sm:text-xl text-gray-700 max-w-3xl mx-auto mb-10" data-aos="fade-up" data-aos-delay="200">
+                Schedule a demo with our team to explore how HunterSteel can meet your industrial needs.
+            </p>
+            <a href="#contact" class="inline-block px-8 py-4 bg-cyan-600 hover:bg-cyan-700 text-white font-semibold rounded-lg shadow-lg transition-all duration-300 smooth-scroll" data-aos="zoom-in-up" data-aos-delay="400">
+                Book Your Demo Now
+            </a>
+        </div>
+    </section>
+
+    <!-- Contact Us Section -->
+    <section id="contact" class="py-24 relative" style="background-image: url('images/background2.jpg'); background-size: cover; background-position: center; background-repeat: no-repeat;">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+            
+            <!-- Left Column -->
+            <div class="space-y-6">
+                <h2 class="text-4xl sm:text-5xl font-extrabold text-gray-900 text-center lg:text-left" data-aos="fade-right">
+                    Contact Us
+                </h2>
+
+                <p class="text-gray-700 text-lg sm:text-xl text-center lg:text-left" data-aos="fade-right" data-aos-delay="200">
+                    Have any query? Feel free to reach out
+                </p>
+
+                <!-- Location -->
+                <a href="https://www.google.com/maps/place/123+Steel+Street,+Dubai,+UAE" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 text-gray-700 hover:text-cyan-500 hover:underline transition-colors duration-300" data-aos="fade-right" data-aos-delay="400">
+                    <i class="fas fa-map-marker-alt text-cyan-600"></i>
+                    <span>Phase 01, DIC/AL Layan, PO Box: 377114, Dubai, UAE</span>
+                </a>
+
+                <!-- Phone -->
+                <a href="tel:+971501234567" class="flex items-center gap-4 text-gray-700 hover:text-cyan-500 hover:underline transition-colors duration-300" data-aos="fade-right" data-aos-delay="600">
+                    <i class="fas fa-phone text-cyan-600"></i>
+                    <span>+971 50-123-4567</span>
+                </a>
+
+                <!-- Email -->
+                <a href="mailto:info@huntersteeluae.com" class="flex items-center gap-4 text-gray-700 hover:text-cyan-500 hover:underline transition-colors duration-300" data-aos="fade-right" data-aos-delay="800">
+                    <i class="fas fa-envelope text-cyan-600"></i>
+                    <span>info@huntersteeluae.com</span>
+                </a>
+            </div>
+
+            <!-- Right Column - Form -->
+            <div class="bg-white p-6 lg:p-8 rounded-xl shadow-lg" data-aos="fade-left">
+                <form id="contactForm" class="space-y-3">
+                    <!-- Name & Email in one row on md+, stacked on mobile -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <input type="text" name="name" placeholder="Your Name" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-cyan-500 transition-colors">
+                        <input type="email" name="email" placeholder="Your Email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-cyan-500 transition-colors">
+                    </div>
+
+                    <input type="tel" name="phone" placeholder="Phone Number" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-cyan-500 transition-colors">
+
+                    <textarea name="message" rows="4" placeholder="Your Message" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-cyan-500 transition-colors resize-none"></textarea>
+
+                    <button type="submit" class="w-full bg-cyan-600 hover:bg-cyan-700 text-white font-semibold py-3 rounded-lg transition-colors duration-300">
+                        Send Message
+                    </button>
+                </form>
+
+                <div id="submitMessage" class="mt-4 text-center text-green-600 font-semibold hidden">
+                    Thank you! Your message has been sent successfully.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chatbot Placeholder -->
+    <div id="chatbot" class="fixed bottom-6 right-6 z-50">
+        <button id="chatbotBtn" class="w-14 h-14 bg-cyan-600 hover:bg-cyan-700 rounded-full shadow-lg flex items-center justify-center text-white transition-colors duration-300">
+            <i class="fas fa-comments text-xl"></i>
+        </button>
+        <div id="chatbotWindow" class="absolute bottom-16 right-0 w-80 h-96 bg-white rounded-lg shadow-xl border hidden">
+            <div class="bg-cyan-600 text-white p-4 rounded-t-lg">
+                <h3 class="font-semibold">HunterSteel Assistant</h3>
+            </div>
+            <div class="p-4 h-64 overflow-y-auto">
+                <div class="text-gray-600 text-sm">
+                    Hello! How can I help you today?
+                </div>
+            </div>
+            <div class="p-4 border-t">
+                <div class="flex">
+                    <input type="text" placeholder="Type your message..." class="flex-1 px-3 py-2 border rounded-l-lg focus:outline-none focus:border-cyan-500">
+                    <button class="bg-cyan-600 text-white px-4 py-2 rounded-r-lg hover:bg-cyan-700">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="relative w-full bg-gray-900 text-white pt-16 pb-12 overflow-hidden">
+        <!-- Floating gradient shapes -->
+        <div class="floating-shape absolute -top-32 -left-32 w-72 h-72 bg-cyan-400/30 rounded-full blur-3xl"></div>
+        <div class="floating-shape-2 absolute -bottom-32 -right-32 w-96 h-96 bg-purple-400/30 rounded-full blur-3xl"></div>
+
+        <div class="relative w-full px-6 z-10 max-w-6xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                
+                <!-- Company Info -->
+                <div>
+                    <h3 class="text-2xl font-bold mb-4">HunterSteel<span class="text-cyan-400">UAE</span></h3>
+                    <p class="text-gray-400 mb-4">Leading provider of industrial steel solutions in the UAE.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="text-gray-400 hover:text-white transition-colors">Home</a></li>
+                        <li><a href="#about" class="text-gray-400 hover:text-white transition-colors">About Us</a></li>
+                        <li><a href="#services" class="text-gray-400 hover:text-white transition-colors">Services</a></li>
+                        <li><a href="#contact" class="text-gray-400 hover:text-white transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Services -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Services</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Pressure Habitat</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">3D Laser Scanning</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Flange Management</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Contact Info</h4>
+                    <div class="space-y-2">
+                        <p class="text-gray-400"><i class="fas fa-map-marker-alt mr-2"></i>Dubai, UAE</p>
+                        <p class="text-gray-400"><i class="fas fa-phone mr-2"></i>+971 50-123-4567</p>
+                        <p class="text-gray-400"><i class="fas fa-envelope mr-2"></i>info@huntersteeluae.com</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center">
+                <p class="text-gray-400">© 2024 HunterSteel UAE. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="js/script.js"></script>
+
+</body>
+</html>
